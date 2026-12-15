@@ -1,32 +1,31 @@
+
 class Solution
 {
 public:
   int trap(vector<int> &height)
   {
     int n = height.size();
-    vector<int> lmx(n, 0);
-    vector<int> rmx(n, 0);
 
-    lmx[0] = height[0];
-    rmx[n-1] = height[n - 1];
+    int lmx = 0;
+    int rmx = 0;
+    int ans = 0, l = 0, r = n - 1;
 
-    for (int i = 1; i < n; i++)
+    while (l < r)
     {
-      lmx[i] = max(lmx[i - 1], height[i]);
+      lmx = max(lmx, height[l]);
+      rmx = max(rmx, height[r]);
+
+      if (lmx < rmx)
+      {
+        ans += (lmx - height[l]);
+        l++;
+      }
+      else
+      {
+        ans += (rmx - height[r]);
+        r--;
+      }
     }
-
-    for (int i = n - 2; i >= 0; i--)
-    {
-      rmx[i] = max(rmx[i + 1], height[i]);
-    }
-
-    int ans = 0;
-
-    for (int i = 0; i < n; i++)
-    {
-      ans += (min(lmx[i], rmx[i]) - height[i]);
-    }
-
     return ans;
   }
 };
