@@ -2,20 +2,23 @@ class Solution {
 public:
     vector<int> intersection(vector<int>& nums1, vector<int>& nums2) {
 
-        vector<int>ans;
-        map<int,int>mp;
+      int n1=nums1.size();
+      int n2=nums2.size();
 
-        for(auto  x : nums1){
-            mp[x]=1;
-        }
+      if(n1>n2){
+        swap(nums1,nums2);
+      }
 
-        for(int y : nums2){
-            if(mp[y]==1){
-                ans.push_back(y);
-                mp[y]=0;
-            }
-        }
+      unordered_set<int>st(nums1.begin(),nums1.end());
+      vector<int>r;
 
-        return ans;
+      for(int x:nums2){
+         if(st.count(x)){
+             r.push_back(x);
+             st.erase(x);
+         }
+      }
+      return r;
+        
     }
 };
